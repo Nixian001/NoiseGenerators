@@ -2,7 +2,6 @@
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-  </PropertyGroup>
     <DebugType>portable</DebugType>
     <DebugSymbols>true</DebugSymbols>
 
@@ -11,4 +10,5 @@
 
     <PublishTrimmed>false</PublishTrimmed>
     <TrimMode>partial</TrimMode>
+  </PropertyGroup>
 </Project>

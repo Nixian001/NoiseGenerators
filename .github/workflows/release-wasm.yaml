@@ -24,15 +24,21 @@ jobs:
               run: dotnet workload install wasm-tools
 
             - name: Publish WASM
-              run: dotnet publish -c Release -o ./publish
+              run: |
+                dotnet publish -c Release -o ./publish/Release
+                dotnet publish -c Debug -o ./publish/Debug
 
             - name: Zip _framework folder
               run: |
-                cd publish/wwwroot
-                zip -r ../../NoiseGenerators.zip _framework
+                cd publish/Release/wwwroot
+                zip -r ../../NoiseGenerators_Release.zip _framework
+                cd ../../publish/Debug/wwwroot
+                zip -r ../../NoiseGenerators_Debug.zip _framework
 
             - name: Create GitHub Release
               uses: softprops/action-gh-release@v2
               with:
                 tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'latest' }}
-                files: NoiseGenerators.zip
+                files: |
+                  NoiseGenerators_Release.zip
+                  NoiseGenerators_Debug.zip
