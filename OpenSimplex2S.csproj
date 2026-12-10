@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!-- Automatically copy the compiled _framework folder into your Vite app -->
+  <Target Name="CopyWasmToFrontend" AfterTargets="Publish">
+    <PropertyGroup>
+      <!-- Point this to wherever your Vite project expects _framework (e.g., public/_framework or src/_framework) -->
+      <FrontendFrameworkDir>$(MSBuildProjectDirectory)/../Sensha-do-MatchSim/public/_framework</FrontendFrameworkDir>
+    </PropertyGroup>
+
+    <!-- Grab all files inside the newly generated _framework output folder -->
+    <ItemGroup>
+            <WasmFrameworkFiles Include="$(OutputPath)wwwroot/_framework/**/*" />
+    </ItemGroup>
+
+    <!-- Clean out stale hashed files from older builds, then copy the fresh ones -->
+    <RemoveDir Directories="$(FrontendFrameworkDir)" />
+    <Copy SourceFiles="@(WasmFrameworkFiles)" 
+          DestinationFiles="@(WasmFrameworkFiles->'$(FrontendFrameworkDir)/%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+</Project>
