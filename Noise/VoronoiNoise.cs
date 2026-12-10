@@ -13,47 +13,24 @@ struct Vec2
         this.y = y;
     }
 
+    public Vec2(Vec2 v)
+    {
+        this = v;
+    }
+
+    #region Operators
     // Vec2 , Vec2
-    public static Vec2 operator +(Vec2 a, Vec2 b)
-    {
-        return new Vec2(a.x + b.x, a.y + b.y);
-    }
+    public static Vec2 operator +(Vec2 a, Vec2 b) { return new Vec2(a.x + b.x, a.y + b.y); }
+    public static Vec2 operator -(Vec2 a, Vec2 b) { return new Vec2(a.x - b.x, a.y - b.y); }
+    public static Vec2 operator *(Vec2 a, Vec2 b) { return new Vec2(a.x * b.y, a.y * b.y); }
+    public static Vec2 operator /(Vec2 a, Vec2 b) { return new Vec2(a.x / b.x, a.y / b.y); }
 
-    public static Vec2 operator -(Vec2 a, Vec2 b)
-    {
-        return new Vec2(a.x - b.x, a.y - b.y);
-    }
-
-    public static Vec2 operator /(Vec2 a, Vec2 b)
-    {
-        return new Vec2(a.x / b.x, a.y / b.y);
-    }
-
-    public static Vec2 operator *(Vec2 a, Vec2 b)
-    {
-        return new Vec2(a.x * b.y, a.y * b.y);
-    }
-
-    // Vec2 , Int
-    public static Vec2 operator +(Vec2 a, float b)
-    {
-        return new Vec2(a.x + b, a.y + b);
-    }
-
-    public static Vec2 operator -(Vec2 a, float b)
-    {
-        return new Vec2(a.x - b, a.y - b);
-    }
-
-    public static Vec2 operator /(Vec2 a, float b)
-    {
-        return new Vec2(a.x / b, a.y / b);
-    }
-
-    public static Vec2 operator *(Vec2 a, float b)
-    {
-        return new Vec2(a.x * b, a.y * b);
-    }
+    // Vec2 , float
+    public static Vec2 operator +(Vec2 a, float b) { return new Vec2(a.x + b, a.y + b); }
+    public static Vec2 operator -(Vec2 a, float b) { return new Vec2(a.x - b, a.y - b); }
+    public static Vec2 operator /(Vec2 a, float b) { return new Vec2(a.x / b, a.y / b); }
+    public static Vec2 operator *(Vec2 a, float b) { return new Vec2(a.x * b, a.y * b); }
+    #endregion
 
     public float Length()
     {

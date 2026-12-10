@@ -29,10 +29,10 @@ jobs:
             - name: Zip _framework folder
               run: |
                 cd publish/wwwroot
-                zip -r ../../NoiseGenerator.zip _framework
+                zip -r ../../NoiseGenerators.zip _framework
 
             - name: Create GitHub Release
               uses: softprops/action-gh-release@v2
               with:
                 tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'latest' }}
-                files: NoiseGenerator.zip
+                files: NoiseGenerators.zip
