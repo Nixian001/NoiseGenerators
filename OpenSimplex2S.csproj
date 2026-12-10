@@ -2,13 +2,15 @@
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <DebugType>portable</DebugType>
-    <DebugSymbols>true</DebugSymbols>
-
-    <WasmNativeDebugSymbols>true</WasmNativeDebugSymbols>
-    <WasmNativeStrip>false</WasmNativeStrip>
-
-    <PublishTrimmed>false</PublishTrimmed>
-    <TrimMode>partial</TrimMode>
   </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+        <DebugType>portable</DebugType>
+        <DebugSymbols>true</DebugSymbols>
+
+        <WasmNativeDebugSymbols>true</WasmNativeDebugSymbols>
+        <WasmNativeStrip>false</WasmNativeStrip>
+
+        <PublishTrimmed>false</PublishTrimmed>
+        <TrimMode>partial</TrimMode>
+    </PropertyGroup>
 </Project>

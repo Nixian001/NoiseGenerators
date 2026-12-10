@@ -33,9 +33,9 @@ jobs:
             - name: Zip _framework folder
               run: |
                 cd publish/Release/wwwroot
-                zip -r ../../NoiseGenerators_Release.zip _framework
-                cd ../../publish/Debug/wwwroot
-                zip -r ../../NoiseGenerators_Debug.zip _framework
+                zip -r ../../../NoiseGenerators_Release.zip _framework
+                cd ../../Debug/wwwroot
+                zip -r ../../../NoiseGenerators_Debug.zip _framework
 
             - name: Create GitHub Release
               uses: softprops/action-gh-release@v2
