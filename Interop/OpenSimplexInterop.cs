@@ -40,8 +40,7 @@ public partial class NoiseInterface
         int seed, 
         float x, float y, 
         int w, int h, float scale, 
-        int simplexIterations, float proportion,
-        float perturbMag)
+        int simplexIterations, float proportion)
     {
         #region Simplex Generation
         double[] simplexValues = new double[w * h];
