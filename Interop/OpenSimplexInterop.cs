@@ -95,17 +95,20 @@ public partial class NoiseInterface
         double[] height = new double[comb.Length];
         for (int u = 0; u < w; u++)
         {
-            double s = u / w;
+            double s = (double)u / w;
             for (int v = 0; v < h; v++)
             {
-                double t = v / h;
-                double ss = s + 0.2 * OpenSimplex.Noise2(seed, s      , t      );
+                double t = (double)v / h;
+                double ss = s + 0.2 * OpenSimplex.Noise2(seed, s, t);
                 double tt = t + 0.2 * OpenSimplex.Noise2(seed, s + 1.5, t + 6.7);
-                int xx = (int)(ss * w);
-                int yy = (int)(tt * h);
+
+                int xx = Math.Clamp((int)(ss * w), 0, w - 1);
+                int yy = Math.Clamp((int)(tt * h), 0, h - 1);
+
                 height[v * w + u] = comb[yy * w + xx];
             }
         }
+
 
         return comb;
     }
