@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Data.Common;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices.JavaScript;
 using Noise;
+using Noise.Util;
 
 public partial class NoiseInterface
 {
@@ -34,7 +36,12 @@ public partial class NoiseInterface
     }
 
     [JSExport]
-    public static double[] GenerateCombinedNoise(int seed, float x, float y, int w, int h, float scale, int simplexIterations, float proportion)
+    public static double[] GenerateCombinedNoise(
+        int seed, 
+        float x, float y, 
+        int w, int h, float scale, 
+        int simplexIterations, float proportion,
+        float perturbMag)
     {
         #region Simplex Generation
         double[] simplexValues = new double[w * h];
@@ -83,6 +90,23 @@ public partial class NoiseInterface
         }
 
         #endregion
+
+        NextSeed(ref seed);
+
+        double[] height = new double[comb.Length];
+        for (int u = 0; u < w; u++)
+        {
+            double s = u / w;
+            for (int v = 0; v < h; v++)
+            {
+                double t = v / h;
+                double ss = s + 0.2 * OpenSimplex.Noise2(seed, s      , t      );
+                double tt = t + 0.2 * OpenSimplex.Noise2(seed, s + 1.5, t + 6.7);
+                int xx = (int)(ss * w);
+                int yy = (int)(tt * h);
+                height[v * w + u] = comb[yy * w + xx];
+            }
+        }
 
         return comb;
     }
