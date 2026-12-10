@@ -109,8 +109,7 @@ public partial class NoiseInterface
             }
         }
 
-
-        return comb;
+        return height;
     }
 
     private static void NextSeed(ref int seed)
