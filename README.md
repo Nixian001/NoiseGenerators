@@ -1,0 +1,1 @@
+[![Build and Release WASM](https://github.com/Nixian001/NoiseGenerators/actions/workflows/release-wasm.yaml/badge.svg)](https://github.com/Nixian001/NoiseGenerators/actions/workflows/release-wasm.yaml)
