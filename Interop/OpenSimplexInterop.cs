@@ -103,14 +103,19 @@ public partial class NoiseInterface
                 double ss = s + pertubationScale * OpenSimplex.Noise2(seed, s, t);
                 double tt = t + pertubationScale * OpenSimplex.Noise2(seed, s + 1.5, t + 6.7);
 
-                int xx = Math.Clamp((int)(ss * w), 0, w - 1);
-                int yy = Math.Clamp((int)(tt * h), 0, h - 1);
+                int xx = Mod((int)(ss * w), w);
+                int yy = Mod((int)(tt * h), h);
 
                 height[v * w + u] = comb[yy * w + xx];
             }
         }
 
         return height;
+    }
+
+    private static int Mod(int x, int m)
+    {
+        return (x % m + m) % m;
     }
 
     private static void NextSeed(ref int seed)
