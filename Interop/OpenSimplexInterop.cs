@@ -103,8 +103,8 @@ public partial class NoiseInterface
         {
             for (int v = 0; v < h; v++)
             {
-                double ss = u + (0.2 * w) * OpenSimplex.Noise2(seed, u * pertubationScale, v * pertubationScale);
-                double tt = v + (0.2 * h) * OpenSimplex.Noise2(seed, u * pertubationScale + 1.5, v * pertubationScale + 6.7);
+                double ss = u + (0.02 * w) * OpenSimplex.Noise2(seed, u * pertubationScale, v * pertubationScale);
+                double tt = v + (0.02 * h) * OpenSimplex.Noise2(seed, u * pertubationScale + 1.5, v * pertubationScale + 6.7);
 
                 // Bilinear interpolation
                 int floored_tt = (int)Math.Floor(tt);
