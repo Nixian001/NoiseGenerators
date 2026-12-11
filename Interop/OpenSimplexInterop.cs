@@ -93,20 +93,40 @@ public partial class NoiseInterface
 
         NextSeed(ref seed);
 
+        Func<double, double, double, double> lerp = delegate (double a, double b, double t)
+        {
+            return a + t * (b - a);
+        }
+
         double[] height = new double[comb.Length];
         for (int u = 0; u < w; u++)
         {
-            double s = (double)u / w;
             for (int v = 0; v < h; v++)
             {
-                double t = (double)v / h;
-                double ss = s + 0.2 * OpenSimplex.Noise2(seed, s * pertubationScale, t * pertubationScale);
-                double tt = t + 0.2 * OpenSimplex.Noise2(seed, s * pertubationScale, t * pertubationScale);
+                double ss = u + (0.2 * w) * OpenSimplex.Noise2(seed, u * pertubationScale, v * pertubationScale);
+                double tt = v + (0.2 * h) * OpenSimplex.Noise2(seed, u * pertubationScale + 1.5, v * pertubationScale + 6.7);
 
-                int xx = Mod((int)(ss * w), w);
-                int yy = Mod((int)(tt * h), h);
+                // Bilinear interpolation
+                int floored_tt = (int)Math.Floor(tt);
+                int floored_ss = (int)Math.Floor(ss);
 
-                height[v * w + u] = comb[yy * w + xx];
+                int x0 = Mod(floored_ss, w);
+                int x1 = Mod(floored_ss + 1, w);
+                int y0 = Mod(floored_tt, h);
+                int y1 = Mod(floored_tt + 1, h);
+
+                double tl = comb[y0 * w + x0];
+                double tr = comb[y0 * w + x1];
+                double bl = comb[y1 * w + x0];
+                double br = comb[y1 * w + x1];
+
+                double tt_ratio = tt - Math.Truncate(tt);
+                double ss_ratio = ss - Math.Truncate(ss);
+                
+                double top = lerp(tl, tr, ss_ratio);
+                double bot = lerp(bl, br, ss_ratio);
+
+                height[v * w + u] = lerp(top, bot, tt_ratio);
             }
         }
 
