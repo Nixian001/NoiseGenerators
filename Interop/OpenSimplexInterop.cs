@@ -41,7 +41,7 @@ public partial class NoiseInterface
         float x, float y, 
         int w, int h, float scale, 
         int simplexIterations, float proportion,
-        float pertubationScale)
+        float pertubationScale, float pertubationRange)
     {
         #region Simplex Generation
         double[] simplexValues = new double[w * h];
@@ -103,8 +103,8 @@ public partial class NoiseInterface
         {
             for (int v = 0; v < h; v++)
             {
-                double ss = u + (0.02 * w) * OpenSimplex.Noise2(seed, u * pertubationScale, v * pertubationScale);
-                double tt = v + (0.02 * h) * OpenSimplex.Noise2(seed, u * pertubationScale + 1.5, v * pertubationScale + 6.7);
+                double ss = u + (pertubationRange * w) * OpenSimplex.Noise2(seed, u * pertubationScale, v * pertubationScale);
+                double tt = v + (pertubationRange * h) * OpenSimplex.Noise2(seed, u * pertubationScale + 1.5, v * pertubationScale + 6.7);
 
                 // Bilinear interpolation
                 int floored_tt = (int)Math.Floor(tt);
