@@ -115,7 +115,7 @@ public partial class NoiseInterface
 
     private static int Mod(int x, int m)
     {
-        return (x % m + m) % m;
+        return ((x % m) + m) % m;
     }
 
     private static void NextSeed(ref int seed)
