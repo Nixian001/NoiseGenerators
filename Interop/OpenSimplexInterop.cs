@@ -96,7 +96,7 @@ public partial class NoiseInterface
         Func<double, double, double, double> lerp = delegate (double a, double b, double t)
         {
             return a + t * (b - a);
-        }
+        };
 
         double[] height = new double[comb.Length];
         for (int u = 0; u < w; u++)
