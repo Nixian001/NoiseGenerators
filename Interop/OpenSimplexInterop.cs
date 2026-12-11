@@ -40,7 +40,8 @@ public partial class NoiseInterface
         int seed, 
         float x, float y, 
         int w, int h, float scale, 
-        int simplexIterations, float proportion)
+        int simplexIterations, float proportion
+        float pertubationScale)
     {
         #region Simplex Generation
         double[] simplexValues = new double[w * h];
@@ -99,8 +100,8 @@ public partial class NoiseInterface
             for (int v = 0; v < h; v++)
             {
                 double t = (double)v / h;
-                double ss = s + 0.2 * OpenSimplex.Noise2(seed, s, t);
-                double tt = t + 0.2 * OpenSimplex.Noise2(seed, s + 1.5, t + 6.7);
+                double ss = s + pertubationScale * OpenSimplex.Noise2(seed, s, t);
+                double tt = t + pertubationScale * OpenSimplex.Noise2(seed, s + 1.5, t + 6.7);
 
                 int xx = Math.Clamp((int)(ss * w), 0, w - 1);
                 int yy = Math.Clamp((int)(tt * h), 0, h - 1);
