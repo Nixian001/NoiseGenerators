@@ -40,7 +40,7 @@ public partial class NoiseInterface
         int seed, 
         float x, float y, 
         int w, int h, float scale, 
-        int simplexIterations, float proportion
+        int simplexIterations, float proportion,
         float pertubationScale)
     {
         #region Simplex Generation
