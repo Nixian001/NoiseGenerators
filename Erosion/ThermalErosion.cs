@@ -7,7 +7,7 @@ public class ThermalErosion
     public static double[] Erode(double[] sourceValues, int iterations)
     {
         int N = (int)Math.Floor(Math.Sqrt(sourceValues.Length));
-        double T = N >> 2; // Same as `/ 4`
+        double T = 4.0 / N; // Stop trying to be smart airhead!
 
         double[] deltas = new double[sourceValues.Length];
 
@@ -17,8 +17,8 @@ public class ThermalErosion
             double h = values[y * N + x];
 
             double h1 = values[Mod(y - 1, N) * N + Mod(x    , N)]; // North
-            double h3 = values[Mod(y    , N) * N + Mod(x - 1, N)]; // West
-            double h2 = values[Mod(y + 1, N) * N + Mod(x    , N)]; // South
+            double h2 = values[Mod(y    , N) * N + Mod(x - 1, N)]; // West
+            double h3 = values[Mod(y + 1, N) * N + Mod(x    , N)]; // South
             double h4 = values[Mod(y    , N) * N + Mod(x + 1, N)]; // East
 
             returns = [h - h1, h - h2, h - h3, h - h4];
@@ -64,14 +64,16 @@ public class ThermalErosion
 
                     for (int j = 0; j < 4; j++)
                     {
+
                         double hi = his[j];
                         double di = dis[j];
+                        if (di <= T) continue;
                         int loc = dirs[j];
 
-                        deltas[loc] += hi + c * (dmax - T) * (di / dtot);
+                        deltas[loc] += c * (dmax - T) * (di / dtot);
                     }
 
-                    deltas[y * N + x] -= dtot;
+                    deltas[y * N + x] -= c * (dmax - T);
                 }
             }
 
