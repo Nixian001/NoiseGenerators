@@ -1,11 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Data.Common;
-using System.Numerics;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices.JavaScript;
 using Noise;
-using Noise.Util;
 
 public partial class NoiseInterface
 {
