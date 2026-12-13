@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 
 public class ThermalErosion
 {
@@ -13,7 +14,7 @@ public class ThermalErosion
 
         for (int i = 0; i < iterations; i++)
         {
-            for (int y = 0; y < N; y++)
+            Parallel.For(0, N, y =>
             {
                 for (int x = 0; x < N; x++)
                 {
@@ -34,7 +35,7 @@ public class ThermalErosion
                     double de = h - he;
 
                     double dmax = 0;
-                    
+
                     if (dn > dmax) dmax = dn;
                     if (dw > dmax) dmax = dw;
                     if (ds > dmax) dmax = ds;
@@ -56,12 +57,13 @@ public class ThermalErosion
 
                     deltas[y * N + x] -= c * (dmax - T);
                 }
-            }
+            });
 
-            for (int d = 0; d < N*N; d++)
+            for (int d = 0; d < sourceValues.Length; d++)
             {
                 sourceValues[d] += deltas[d];
             }
+
             Array.Clear(deltas);
         }
 
