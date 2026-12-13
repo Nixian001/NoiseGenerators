@@ -16,8 +16,12 @@ public class ThermalErosion
         for (int i = 0; i < iterations; i++)
         {
             if (trace)
-            if (Mod(i, 10) == 0)
-                Console.WriteLine($"Iteration: {i}/{iterations} ({i / iterations * 100}%)");
+            {
+                if ((i & 0x80) == 0x80)
+                {
+                    Console.WriteLine($"Iteration: {i}/{iterations} ({((float)i / (float)iterations) * 100}%)");
+                }
+            }
 
             Parallel.For(0, N, y =>
             {
