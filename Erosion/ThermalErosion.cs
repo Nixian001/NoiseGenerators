@@ -1,29 +1,35 @@
 using System;
 using System.Numerics;
+using System.Threading.Tasks;
 
 public class ThermalErosion
 {
-    const double c = 0.25;
-
-    public static double[] Erode(double[] sourceValues, int iterations)
+    public static double[] Erode(double[] sourceValues, int iterations, double c, bool trace = false)
     {
         int N = (int)Math.Floor(Math.Sqrt(sourceValues.Length));
         double T = 4.0 / N; // Stop trying to be smart airhead!
 
         double[] deltas = new double[sourceValues.Length];
 
+        Console.WriteLine($"Started Thermal Erosion");
+
         for (int i = 0; i < iterations; i++)
         {
-            for (int y = 0; y < N; y++)
+            if (trace)
+            if (Mod(i, 10) == 0)
+                Console.WriteLine($"Iteration: {i}/{iterations} ({i / iterations * 100}%)");
+
+            Parallel.For(0, N, y =>
             {
                 for (int x = 0; x < N; x++)
                 {
+                    int p = y * N + x;
                     int pos_n = Mod(y - 1, N) * N + Mod(x, N);
                     int pos_w = Mod(y, N) * N + Mod(x - 1, N);
                     int pos_s = Mod(y + 1, N) * N + Mod(x, N);
                     int pos_e = Mod(y, N) * N + Mod(x + 1, N);
 
-                    double h  = sourceValues[y * N + x];
+                    double h  = sourceValues[p];
                     double hn = sourceValues[pos_n];
                     double hw = sourceValues[pos_w];
                     double hs = sourceValues[pos_s];
@@ -35,7 +41,7 @@ public class ThermalErosion
                     double de = h - he;
 
                     double dmax = 0;
-                    
+
                     if (dn > dmax) dmax = dn;
                     if (dw > dmax) dmax = dw;
                     if (ds > dmax) dmax = ds;
@@ -55,9 +61,9 @@ public class ThermalErosion
                     if (ds > T) { deltas[pos_s] += c * (dmax - T) * (ds / dtot); }
                     if (de > T) { deltas[pos_e] += c * (dmax - T) * (de / dtot); }
 
-                    deltas[y * N + x] -= c * (dmax - T);
+                    deltas[p] -= c * (dmax - T);
                 }
-            }
+            });
 
             for (int d = 0; d < sourceValues.Length; d++)
             {
