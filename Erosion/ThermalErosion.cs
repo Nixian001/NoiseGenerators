@@ -12,13 +12,15 @@ public class ThermalErosion
         double[] deltas = new double[sourceValues.Length];
 
         Console.WriteLine($"Started Thermal Erosion");
-
+        int t = 0;
         for (int i = 0; i < iterations; i++)
         {
             if (trace)
             {
-                if ((i & 0x80) == 0x80)
+                t++;
+                if (t == 50)
                 {
+                    t = 0;
                     Console.WriteLine($"Iteration: {i}/{iterations} ({((float)i / (float)iterations) * 100}%)");
                 }
             }

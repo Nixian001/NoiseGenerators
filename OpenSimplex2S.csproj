@@ -1,8 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk.WebAssembly">
-  <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-  </PropertyGroup>
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <RunAOTCompilation>true</RunAOTCompilation>
+    </PropertyGroup>
     <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
         <DebugType>portable</DebugType>
         <DebugSymbols>true</DebugSymbols>
@@ -12,5 +13,14 @@
 
         <PublishTrimmed>false</PublishTrimmed>
         <TrimMode>partial</TrimMode>
+    </PropertyGroup>
+
+    <!-- Pass -p:ProfileWasm=true when building for testing -->
+    <PropertyGroup Condition="'$(ProfileWasm)' == 'true'">
+        <WasmEmitSymbolMap>true</WasmEmitSymbolMap>
+        <WasmNativeStrip>false</WasmNativeStrip>
+
+        <EnableDiagnostics>true</EnableDiagnostics>
+        <WasmPerformanceInstrumentation>all</WasmPerformanceInstrumentation>
     </PropertyGroup>
 </Project>
