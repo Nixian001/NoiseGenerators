@@ -1,30 +1,26 @@
 using System;
 using System.Numerics;
+using System.Runtime.ExceptionServices;
 using System.Threading.Tasks;
+
 
 public class ThermalErosion
 {
-    public static double[] Erode(double[] sourceValues, int iterations, double c, bool trace = false)
+    static int Mod(int x, int m) { return ErosionUtil.Mod(x, m); }
+
+    public static double[] Erode(double[] sourceValues, int iterations, double c, double Tdom, bool trace = false)
     {
         int N = (int)Math.Floor(Math.Sqrt(sourceValues.Length));
-        double T = 4.0 / N; // Stop trying to be smart airhead!
+        double T = Tdom / N; // Stop trying to be smart airhead!
 
         double[] deltas = new double[sourceValues.Length];
+        double[] S = new double[sourceValues.Length];
+        double[] epsilon = new double[iterations];
 
         Console.WriteLine($"Started Thermal Erosion");
         int t = 0;
         for (int i = 0; i < iterations; i++)
         {
-            if (trace)
-            {
-                t++;
-                if (t == 50)
-                {
-                    t = 0;
-                    Console.WriteLine($"Iteration: {i}/{iterations} ({((float)i / (float)iterations) * 100}%)");
-                }
-            }
-
             Parallel.For(0, N, y =>
             {
                 for (int x = 0; x < N; x++)
@@ -53,6 +49,8 @@ public class ThermalErosion
                     if (ds > dmax) dmax = ds;
                     if (de > dmax) dmax = de;
 
+                    if (trace) S[p] = dmax;
+
                     if (dmax < T) continue;
 
                     double dtot = 0;
@@ -76,17 +74,40 @@ public class ThermalErosion
                 sourceValues[d] += deltas[d];
             }
 
+
+            if (trace)
+            {
+                double mean_s = 0.0000001;
+
+                for (int ij = 0; ij < sourceValues.Length; ij++)
+                {
+                    mean_s += S[ij];
+                }
+                mean_s *= (double)1/(double)(N*N);
+
+                double sigmaS = 0;
+                for (int xy = 0; xy < sourceValues.Length; xy++)
+                {
+                    double diff = S[xy] - mean_s;
+                    sigmaS += (diff * diff);
+                }
+
+                sigmaS = Math.Sqrt(sigmaS / (double)(N * N));
+                epsilon[i] = sigmaS / mean_s;
+
+                t++;
+                if (t == 50)
+                {
+                    t = 0;
+                    Console.WriteLine($"Iteration: {i+1}/{iterations} ({((float) i+1.0f / (float) iterations) * 100}%)");
+                }
+            }
+
             Array.Clear(deltas);
         }
 
+        if (trace) Console.WriteLine(string.Join(",", epsilon));
+
         return sourceValues;
-    }
-
-    private static int Mod(int x, int m)
-    {
-        if (x < m && x >= 0) return x;
-
-        if (x == -1) return m - 1;
-        else return 0;
     }
 }
